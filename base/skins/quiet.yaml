@@ -9,6 +9,11 @@
 # Rough flash for all fonts below: ~200 KB (the two answer sizes ~120 KB).
 
 font:
+  - id: rellotge_time
+    file: ../base/fonts/DejaVuSans-Bold.ttf
+    size: 32
+    bpp: 1
+    glyphsets: [GF_Latin_Core]
   - id: quiet_huge            # clock ("00:00" = 320 px), timer, tomorrow's high
     file: "gfonts://Instrument Serif"
     size: 156
@@ -57,3 +62,6 @@ esphome:
             id(ui).add_skin(new note4_ui::QuietSkin(
                 id(quiet_huge), id(quiet_body), id(quiet_italic), id(quiet_small),
                 id(quiet_tiny), id(quiet_say_xl), id(quiet_say_s)));
+            id(ui).add_skin(new note4_ui::CatalanClockSkin(
+                id(quiet_huge), id(quiet_body), id(quiet_italic), id(quiet_small),
+                id(quiet_tiny), id(quiet_say_xl), id(quiet_say_s), id(rellotge_time)));
