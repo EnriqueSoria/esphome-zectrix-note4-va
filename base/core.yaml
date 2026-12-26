@@ -3154,6 +3154,7 @@ select:
       - dial
       - pixel
       - quiet
+      - rellotge
     initial_option: ${skin}
     on_value:
       - lambda: |-

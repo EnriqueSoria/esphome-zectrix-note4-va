@@ -24,7 +24,7 @@
 substitutions:
   name: note4
   friendly_name: "Note 4"
-  skin: atlas
+  skin: rellotge
   room: "Kitchen"
   language: en
   first_run_setup: "true"

@@ -1,4 +1,5 @@
 #include "skin_quiet.h"
+#include "catalan_clock.h"
 #include "skin_efgh.h"
 
 namespace esphome {
@@ -84,7 +85,7 @@ void QuietSkin::idle_(Display &d, const Model &m) {
     w += " · " + lower(first_part(m.condition));
   text(d, f_small_, 384, TOP_Y, MUTED, fit(f_small_, w, 160), Align::RIGHT);
 
-  fixed_digits(d, f_huge_, 12 + measure(f_huge_, "00:00") / 2, 170, ink(), hhmm(m.hour, m.minute));
+  this->draw_idle_clock_(d, m);
   hline(d, 16, 384, 192, RULE);
 
   this->now_line_(d, m);
@@ -119,6 +120,19 @@ void QuietSkin::idle_(Display &d, const Model &m) {
     const int tx = 16 + measure(f_small_, t) + (t.empty() ? 0 : 8);
     text(d, f_small_, tx, FOOT_Y, MUTED, fit(f_small_, m.next_title, 16 + left_w - tx));
   }
+}
+
+void QuietSkin::draw_idle_clock_(Display &d, const Model &m) {
+  fixed_digits(d, f_huge_, 12 + measure(f_huge_, "00:00") / 2, 170, ink(), hhmm(m.hour, m.minute));
+}
+
+void CatalanClockSkin::draw_idle_clock_(Display &d, const Model &m) {
+  const auto words = catalan_clock_words(m.date.empty() ? -1 : m.hour, m.minute);
+  const auto lines = wrap(clock_font_, words, 360);
+  constexpr int line_height = 36;
+  const int baseline = 122 - (static_cast<int>(lines.size()) - 1) * line_height / 2;
+  for (size_t i = 0; i < lines.size(); ++i)
+    text(d, clock_font_, 200, baseline + static_cast<int>(i) * line_height, ink(), lines[i], Align::CENTER);
 }
 
 // Under the clock, one thing across the width: the day's brief as a quoted

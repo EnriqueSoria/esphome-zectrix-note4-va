@@ -29,6 +29,7 @@ class QuietSkin : public Skin {
 
  protected:
   void idle_(Display &d, const Model &m);
+  virtual void draw_idle_clock_(Display &d, const Model &m);
   void now_line_(Display &d, const Model &m);
   void listen_(Display &d, const Model &m);
   void think_(Display &d, const Model &m);
@@ -39,6 +40,21 @@ class QuietSkin : public Skin {
   uu::AnswerType answer_type_(const Model &m) const;
 
   Font *f_huge_, *f_body_, *f_italic_, *f_small_, *f_tiny_, *f_say_xl_, *f_say_s_;
+};
+
+class CatalanClockSkin final : public QuietSkin {
+ public:
+  CatalanClockSkin(Font *huge, Font *body, Font *italic, Font *small, Font *tiny, Font *say_xl, Font *say_s,
+                   Font *clock)
+      : QuietSkin(huge, body, italic, small, tiny, say_xl, say_s), clock_font_(clock) {}
+
+  const char *id() const override { return "rellotge"; }
+
+ protected:
+  void draw_idle_clock_(Display &d, const Model &m) override;
+
+ private:
+  Font *clock_font_;
 };
 
 }  // namespace note4_ui
